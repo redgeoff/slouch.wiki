@@ -34,7 +34,7 @@ slouch.doc.all('mydb', { include_docs: true }).each(function (item) {
 ```
 
 
-## Example 2 - Concurrently process a max of 5 docs concurrently
+## Example 2 - Process a max of 5 docs concurrently
 
 ```js
 var Throttler = require('squadron').Throttler;
