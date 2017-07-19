@@ -44,19 +44,33 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
     * view(dbName)
     * viewArray(dbName)
   * doc
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
+    * ignoreConflict(promiseFactory)
+    * isMissingError(err)
+    * ignoreMissing(promiseFactory)
+    * create(dbName, doc)
+    * createAndIgnoreConflict(dbName, doc)
+    * update(dbName, doc)
+    * updateIgnoreConflict(dbName, doc)
+    * get(dbName, docId)
+    * getIgnoreMissing(dbName, id)
+    * exists(dbName, id)
+    * createOrUpdate(dbName, doc)
+    * createOrUpdateIgnoreConflict(dbName, doc)
+    * upsert(dbName, doc)
+    * getMergeUpdate(dbName, doc)
+    * getMergeCreateOrUpdate(dbName, doc)
+    * getMergeUpdateIgnoreConflict(dbName, doc)
+    * getMergeUpsert(dbName, doc)
+    * getModifyUpsert(dbName, docId, onGetPromiseFactory)
+    * allArray(dbName, params)
+    * all(dbName, params)
+    * destroyAllNonDesign(dbName)
+    * destroyAll(dbName, keepDesignDocs)
+    * destroy(dbName, docId, docRev)
+    * destroyIgnoreConflict(dbName, docId, docRev)
+    * getAndDestroy(dbName, docId)
+    * markAsDestroyed(dbName, docId)
+    * setDestroyed(doc)
   * ExcludeDesignDocIterator
   * membership
     * 
