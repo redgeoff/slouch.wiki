@@ -19,7 +19,7 @@ slouch.doc.all('mydb', { include_docs: true }).each(function (item) {
   // until the promise resolves. This allows us to iterate through a large number
   // of docs without consuming a lot of memory. It also allows us to control the
   // flow of the docs and process them sequentially so that we don't end up
-  // thrashing the processor with too many concurrent processes.
+  // thrashing the processor with too many concurrent promises.
   return Promise.resolve('foo => ' + item.foo);
 
 }).then(function () {
