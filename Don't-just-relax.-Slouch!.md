@@ -1,6 +1,31 @@
 # Fault Tolerant
 
-Slouch attempts to retry your requests in the event that the connection to your database is temporarily lost. Moreover, it retries through max_dbs_open errors and other (hopefully) transient errors to avoid your application from crashing every time there is a hiccup on the database.
+Slouch attempts to retry your requests in the event that the connection to your database is temporarily lost. Moreover, it retries through max_dbs_open errors and other transient errors to avoid your application from crashing every time there is a hiccup on the database.
+
+
+# Helper functions
+
+## createOrUpdate
+
+Sometimes you just want to use the same function to create or update a doc:
+
+```js
+// Create a doc
+slouch.doc.createOrUpdate('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
+
+  // Update the doc
+  return slouch.doc.createOrUpdate('mydb', { _id: '1', foo: 'yar' });
+
+});
+```
+
+## upsert
+
+And Sometimes you just want to force a creation or update even if there is a conflict:
+
+```js
+slouch.doc.upsert('mydb', { _id: '1', foo: 'bar' });
+```
 
 
 # StreamIterators
