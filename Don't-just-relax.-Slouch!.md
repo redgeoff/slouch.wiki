@@ -7,7 +7,7 @@ Slouch attempts to retry your requests in the event that the connection to your 
 
 StreamIterators are available for all requests that can return a large number of docs, i.e. `db.changes()`, `db.view()`, `doc.all()`, `system.updates()`
 
-StreamIterators work with promises reduce your code by introducing a simple and powerful pattern.
+StreamIterators work with promises and reduce your code by introducing a simple and powerful pattern.
 
 
 ## Example 1 - Sequentially process all docs in a DB
