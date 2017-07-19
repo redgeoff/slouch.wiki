@@ -1,6 +1,8 @@
 Install Slouch:
 
-     $ npm install couch-slouch
+```
+$ npm install couch-slouch
+```
 
 Create an instance:
 
