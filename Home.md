@@ -15,7 +15,7 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
 
 ## Table of Contents
 
-* Getting Started
+* [[Getting Started|Getting Started]]
 * Reference
 * Lift like a Boss!
 
