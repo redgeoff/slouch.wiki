@@ -3,67 +3,6 @@
 Slouch attempts to retry your requests in the event that the connection to your database is temporarily lost. Moreover, it retries through max_dbs_open errors and other transient errors to avoid your application from crashing every time there is a hiccup on the database.
 
 
-# Helper functions
-
-The CouchDB conflict policy is a very powerful convention and is at the heart of the database and the offline world. Sometimes however, conflicts don't matter to you and it's nice to have functions to ensure that your logic persists through these conflicts.
-
-## createOrUpdate
-
-Sometimes you just want to use the same function to create or update a doc:
-
-```js
-// Create a doc
-slouch.doc.createOrUpdate('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
-
-  // Update the doc
-  return slouch.doc.createOrUpdate('mydb', { _id: '1', foo: 'yar' });
-
-});
-```
-
-## upsert
-
-And Sometimes you just want to force a creation or update even if there is a conflict:
-
-```js
-slouch.doc.upsert('mydb', { _id: '1', foo: 'bar' });
-```
-
-## getMergeUpsert
-
-getMergeUpsert allows you to make partial updates without regard to conflicts
-
-```js
-// Create a doc
-slouch.doc.create('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
-
-  // Add the `yar` attr to the doc and ignore any conflicts
-  return slouch.doc.getMergeUpsert('mydb', { _id: '1', yar: 'nar' });
-
-});
-```
-
-## getModifyUpsert
-
-getModifyUpsert allows you to make partial updates via a callback
-
-```js
-// Create a doc
-slouch.doc.create('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
-
-  // Add the `yar` attr to the doc via a callback and ignore any conflicts
-  return slouch.doc.getModifyUpsert('mydb', '1', function (doc) {
-
-    doc.yar = (new Date()).getTime();
-
-    return doc;
-
-  });
-
-});
-```
-
-
 # StreamIterators
 
 StreamIterators are available for all requests that can return a large number of docs, i.e. `db.changes()`, `db.view()`, `doc.all()`, `system.updates()`
@@ -145,3 +84,64 @@ var iterator = slouch.db.changes('mydb',
 ```
 
 you can then abort this loop with `iterator.abort()`
+
+
+# Helper functions
+
+The CouchDB conflict policy is a very powerful convention and is at the heart of the database and the offline world. Sometimes however, conflicts don't matter to you and it's nice to have functions to ensure that your logic persists through these conflicts.
+
+## createOrUpdate
+
+Sometimes you just want to use the same function to create or update a doc:
+
+```js
+// Create a doc
+slouch.doc.createOrUpdate('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
+
+  // Update the doc
+  return slouch.doc.createOrUpdate('mydb', { _id: '1', foo: 'yar' });
+
+});
+```
+
+## upsert
+
+And Sometimes you just want to force a creation or update even if there is a conflict:
+
+```js
+slouch.doc.upsert('mydb', { _id: '1', foo: 'bar' });
+```
+
+## getMergeUpsert
+
+getMergeUpsert allows you to make partial updates without regard to conflicts
+
+```js
+// Create a doc
+slouch.doc.create('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
+
+  // Add the `yar` attr to the doc and ignore any conflicts
+  return slouch.doc.getMergeUpsert('mydb', { _id: '1', yar: 'nar' });
+
+});
+```
+
+## getModifyUpsert
+
+getModifyUpsert allows you to make partial updates via a callback
+
+```js
+// Create a doc
+slouch.doc.create('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
+
+  // Add the `yar` attr to the doc via a callback and ignore any conflicts
+  return slouch.doc.getModifyUpsert('mydb', '1', function (doc) {
+
+    doc.yar = (new Date()).getTime();
+
+    return doc;
+
+  });
+
+});
+```
