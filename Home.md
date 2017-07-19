@@ -88,17 +88,19 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
     * updatesNoHistory(params)
     * updatesViaGlobalChanges(params)
   * user
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
+    * addRole(username, role)
+    * authenticate(username, password)
+    * authenticateAndGetSession(username, password)
+    * authenticated(cookie)
+    * create(username, password, roles, metadata)
+    * createSession(doc)
+    * destroy(username)
+    * downsertRole(username, role)
+    * get(username)
+    * removeRole(username, role) 
+    * setPassword(username, password)
+    * setMetadata(username, metadata)
+    * toUserId(username)
+    * toUsername(userId)
+    * upsertRole(username, role)
 
