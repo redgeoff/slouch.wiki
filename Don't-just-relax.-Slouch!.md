@@ -1,3 +1,8 @@
+# Fault Tolerant
+
+Slouch attempts to retry your requests in the event that the connection to your database is temporarily lost. Moreover, it retries through max_dbs_open errors and other (hopefully) transient errors to avoid your application from crashing every time there is a hiccup on the database.
+
+
 # StreamIterators
 
 StreamIterators are available for all requests that can return a large number of docs, i.e. `db.changes()`, `db.view()`, `doc.all()`, `system.updates()`
