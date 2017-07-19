@@ -16,6 +16,18 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
 ## Table of Contents
 
 * [[Getting Started|Getting Started]]
-* Reference
 * Don't just relax. Slouch!
+* Reference
+  * attachment
+    * get(dbName, docId, attachmentName)
+    * destroy(dbName, docId, attachmentName, rev)
+  * config
+  * db
+  * doc
+  * ExcludeDesignDocIterator
+  * membership
+  * NotAuthenticatedError
+  * security
+  * system
+  * user
 
