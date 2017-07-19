@@ -22,6 +22,10 @@ slouch.doc.all('mydb', { include_docs: true }).each(function (item) {
 
   // Done iterating through all docs
 
+}).catch (function (err) {
+
+  // An error occurred
+
 });
 ```
 
@@ -61,9 +65,9 @@ slouch.doc.all('mydb', { include_docs: true }).each(function (item) {
 });
 ```
 
-## Example 4 - Continuously process all changes in a DB
+## Example 4 - Continuously process all changes to a DB
 
-`db.changes()`, `db.view()` and `system.updates()` support the feed=continuous option which turns the iterator into an indefinite loop. These iterators are of the type PersistentStreamIterator, which means that the iterator will automatically reconnect, following an exponential backoff, in the event that a connection to the database is lost.
+`db.changes()`, `db.view()` and `system.updates()` support the feed=continuous option which causes the iterator  to loop indefinitely. These iterators are of the type PersistentStreamIterator, which means that the iterator will automatically reconnect, following an exponential backoff, in the event that a connection to the database is lost.
 
 ```js
 var iterator = slouch.db.changes('mydb', { include_docs: true, feed: 'continuous' }).each(function (item) {
