@@ -5,6 +5,8 @@ Slouch attempts to retry your requests in the event that the connection to your 
 
 # Helper functions
 
+The CouchDB conflict policy is a very powerful convention and is at the heart of the database and the offline world. Sometimes however, conflicts don't matter to you and it's nice to have functions to ensure that your logic persists through these conflicts.
+
 ## createOrUpdate
 
 Sometimes you just want to use the same function to create or update a doc:
