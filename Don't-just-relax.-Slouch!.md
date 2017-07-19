@@ -16,11 +16,10 @@ StreamIterators work with promises reduce your code by introducing a simple and 
 slouch.doc.all('mydb', { include_docs: true }).each(function (item) {
 
   // If we return a promise then the all() iterator won't move on to the next item
-  // until the promise resolves. This allows us to process a iterate through a
-  // large number of docs without consuming a lot of memory loading all the docs
-  // into memory. It also allows us to control the flow of the items and process
-  // them sequentially so that we don't end up thrashing the processor with
-  // concurrent processes.
+  // until the promise resolves. This allows us to iterate through a large number
+  // of docs without consuming a lot of memory. It also allows us to control the
+  // flow of the docs and process them sequentially so that we don't end up
+  // thrashing the processor with too many concurrent processes.
   return Promise.resolve('foo => ' + item.foo);
 
 }).then(function () {
