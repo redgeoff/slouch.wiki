@@ -73,48 +73,20 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
     * upsert(dbName, doc)
   * ExcludeDesignDocIterator
   * membership
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
+    * get()
   * NotAuthenticatedError
   * security
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
+    * get(dbName)
+    * onlyAdminCanView(dbName)
+    * onlyRoleCanView(dbName, role)
+    * set(dbName, security)
   * system
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
-    * 
+    * get()
+    * isCouchDB1()
+    * reset(exceptDBNames)
+    * updates(params)
+    * updatesNoHistory(params)
+    * updatesViaGlobalChanges(params)
   * user
     * 
     * 
