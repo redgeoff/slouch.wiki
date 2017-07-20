@@ -75,12 +75,13 @@ slouch.doc.all('mydb', { include_docs: true }).each(function (item) {
 
 ```js
 var iterator = slouch.db.changes('mydb',
-    { include_docs: true, feed: 'continuous' })
-  .each(function (item) {
+    { include_docs: true, feed: 'continuous' });
 
-    return Promise.resolve('foo => ' + item.foo);
+iterator.each(function (item) {
 
-  });
+  return Promise.resolve('foo => ' + item.foo);
+
+});
 ```
 
 you can then abort this loop with `iterator.abort()`
