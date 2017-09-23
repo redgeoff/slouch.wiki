@@ -76,6 +76,7 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
   * membership
     * get()
   * NotAuthenticatedError
+  * NotAuthorizedError
   * security
     * get(dbName)
     * onlyAdminCanView(dbName)
