@@ -47,6 +47,7 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
   * doc
     * all(dbName, params)
     * allArray(dbName, params)
+    * bulkCreateOrUpdate(dbName, docs)
     * create(dbName, doc)
     * createAndIgnoreConflict(dbName, doc)
     * createOrUpdate(dbName, doc)
