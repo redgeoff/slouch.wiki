@@ -67,6 +67,7 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
     * getModifyUpsert(dbName, docId, onGetPromiseFactory)
     * ignoreConflict(promiseFactory)
     * ignoreMissing(promiseFactory)
+    * isConflictError(err)
     * isMissingError(err)
     * markAsDestroyed(dbName, docId)
     * setDestroyed(doc)
