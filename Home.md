@@ -35,7 +35,8 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
     * unsetIgnoreMissing(path)
   * db
     * all(dbName)
-    * changes(dbName)
+    * changes(dbName, params)
+    * changesArray(dbName, params)
     * copy(fromDBName, toDBName)
     * create(dbName)
     * destroy(dbName)
