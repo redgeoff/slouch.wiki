@@ -121,7 +121,7 @@ getMergeUpsert allows you to make partial updates without regard to conflicts
 // Create a doc
 slouch.doc.create('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
 
-  // Add the `yar` attr to the doc and ignore any conflicts
+  // Add the `yar` attr to the doc and persist through any conflicts
   return slouch.doc.getMergeUpsert('mydb', { _id: '1', yar: 'nar' });
 
 });
@@ -135,7 +135,7 @@ getModifyUpsert allows you to make partial updates via a callback
 // Create a doc
 slouch.doc.create('mydb', { _id: '1', foo: 'bar' }).then(function (doc) {
 
-  // Add the `yar` attr to the doc via a callback and ignore any conflicts
+  // Add the `yar` attr to the doc via a callback and persist through any conflicts
   return slouch.doc.getModifyUpsert('mydb', '1', function (doc) {
 
     doc.yar = (new Date()).getTime();
