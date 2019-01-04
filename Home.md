@@ -58,6 +58,7 @@ Slouch is a JS API for CouchDB that does the heavy lifting.
     * destroyAllNonDesign(dbName)
     * destroyIgnoreConflict(dbName, docId, docRev)
     * exists(dbName, id)
+    * doc.find(dbName, body, params)
     * get(dbName, docId)
     * getAndDestroy(dbName, docId)
     * getIgnoreMissing(dbName, id)
